@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oras ng Bawat Girlfriend</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+
+        tr:hover {
+            background-color: #f1f3f5;
+        }
+
+        .image-display {
+            position: relative;
+            height: 200px;
+            background: #eee;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            overflow: hidden;
+        }
+
+        .image-display img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: filter 2s ease-in-out;
+        }
+
+        /* Animation classes */
+        .hue-shift {
+            animation: hueShift 2s ease-in-out infinite alternate;
+        }
+
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px #fff; }
+            50% { box-shadow: 0 0 20px #ff6b6b, 0 0 30px #ff8e8e; }
+            100% { box-shadow: 0 0 5px #fff; }
+        }
+
+        .voice-indicator {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .voice-active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Oras ng Bawat Girlfriend</h1>
+        
+        <div class="table-container">
+            <table id="timeTable">
+                <thead>
+                    <tr>
+                        <th>Bilang ng Girlfriends</th>
+                        <th>Kabuuang Minuto sa Isang Araw</th>
+                        <th>Oras bawat Isa</th>
+                        <th>Ibinigay na Oras</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-girlfriends="100">
+                        <td>100</td>
+                        <td>1440 minuto</td>
+                        <td>14.4 minuto</td>
+                        <td>Click para makita ang detalye</td>
+                    </tr>
+                    <tr data-girlfriends="1000">
+                        <td>1000</td>
+                        <td>1440 minuto</td>
+                        <td>1.44 minuto (1 minuto at 26 seg)</td>
+                        <td>Click para makita ang detalye</td>
+                    </tr>
+                    <tr data-girlfriends="1000000">
+                        <td>1,000,000</td>
+                        <td>1440 minuto</td>
+                        <td>0.00144 minuto (0.086 seg)</td>
+                        <td>Click para makita ang detalye</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="image-display" id="imageDisplay">
+            <img src="" alt="Detalye ng kaso" id="detailImage">
+            <div class="voice-indicator" id="voiceIndicator">Nagsasalita...</div>
+        </div>
+    </div>
+
+    <script>
+        const speechSynthesis = window.speechSynthesis;
+        const tableRows = document.querySelectorAll('#timeTable tbody tr');
+        const imageDisplay = document.getElementById('imageDisplay');
+        const detailImage = document.getElementById('detailImage');
+        const voiceIndicator = document.getElementById('voiceIndicator');
+
+        // Data for each case
+        const caseData = {
+            100: {
+                image: 'https://picsum.photos/seed/girlfriends100/800/400.jpg',
+                description: 'Para sa 100 girlfriends: Ang bawat isa ay makakakuha ng 14.4 minuto. Ito ay humigit-kumulang 14 minuto at 24 segundo.',
+                voiceText: 'Para sa 100 girlfriends: Ang bawat isa ay makakakuha ng 14.4 minuto. Ito ay humigit-kumulang 14 minuto at 24 segundo.'
+            },
+            1000: {
+                image: 'https://picsum.photos/seed/girlfriends1000/800/400.jpg',
+                description: 'Para sa 1000 girlfriends: Ang bawat isa ay makakakuha ng 1.44 minuto, o humigit-kumulang 1 minuto at 26 segundo.',
+                voiceText: 'Para sa 1000 girlfriends: Ang bawat isa ay makakakuha ng 1.44 minuto, o humigit-kumulang 1 minuto at 26 segundo.'
+            },
+            1000000: {
+                image: 'https://picsum.photos/seed/girlfriends1m/800/400.jpg',
+                description: 'Para sa 1 milyon girlfriends: Ang bawat isa ay makakakuha ng 0.00144 minuto, o humigit-kumulang 0.086 segundo.',
+                voiceText: 'Para sa 1 milyon girlfriends: Ang bawat isa ay makakakuha ng 0.00144 minuto, o humigit-kumulang 0.086 segundo.'
+            }
+        };
+
+        function speak(text) {
+            if (speechSynthesis.speaking) {
+                speechSynthesis.cancel();
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            
+            voiceIndicator.classList.add('voice-active');
+            speechSynthesis.speak(utterance);
+            
+            utterance.onend = () => {
+                voiceIndicator.classList.remove('voice-active');
+            };
+        }
+
+        function showDetails(girlfriendsCount) {
+            const data = caseData[girlfriendsCount];
+            
+            // Show image
+            detailImage.src = data.image;
+            imageDisplay.style.display = 'block';
+            
+            // Apply effects
+            detailImage.classList.add('hue-shift', 'glow-effect');
+            
+            // Speak description
+            speak(data.voiceText);
+            
+            // Remove effects after animation completes
+            setTimeout(() => {
+                detailImage.classList.remove('hue-shift', 'glow-effect');
+            }, 6000);
+        }
+
+        // Add click event listeners to table rows
+        tableRows.forEach(row => {
+            row.addEventListener('click', () => {
+                const girlfriendsCount = parseInt(row.dataset.girlfriends);
+                showDetails(girlfriendsCount);
+            });
+        });
+
+        // Add hover effects to table cells
+        const tableCells = document.querySelectorAll('#timeTable td');
+        tableCells.forEach(cell => {
+            cell.addEventListener('mouseenter', () => {
+                cell.style.backgroundColor = '#e3f2fd';
+                cell.style.transform = 'scale(1.02)';
+            });
+            
+            cell.addEventListener('mouseleave', () => {
+                cell.style.backgroundColor = '';
+                cell.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
